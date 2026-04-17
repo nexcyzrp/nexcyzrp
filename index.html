@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NexcyzRP — Český FiveM RP Server</title>
+<meta name="description" content="NexcyzRP — český semi-whitelist FiveM roleplay server. Spuštění 17. 4. 2026 v 18:00." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&family=Chakra+Petch:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 8vw;
+    position: relative;
+  }
+
+  .hero-content {
+    max-width: 900px;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: var(--purple-bright);
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    background: rgba(157, 78, 221, 0.05);
+    margin-bottom: 32px;
+    animation: fadeSlide 0.8s ease-out;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--warn);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--warn);
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+
+  .hero h1 {
+    font-family: 'Bruno Ace SC', cursive;
+    font-size: clamp(3rem, 9vw, 8rem);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    margin-bottom: 30px;
+    animation: fadeSlide 1s ease-out 0.1s backwards;
+  }
+
+  .hero h1 .line-1 {
+    display: block;
+    color: var(--white);
+    text-shadow: 0 0 40px rgba(242, 233, 255, 0.3);
+  }
+
+  .hero h1 .line-2 {
+    display: block;
+    background: linear-gradient(135deg, var(--purple-bright) 0%, var(--purple) 50%, var(--purple-deep) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    position: relative;
+  }
+
+  .hero h1 .line-2::before {
+    content: attr(data-text);
+    position: absolute;
+    left: 2px; top: 2px;
+    color: var(--purple-deep);
+    z-index: -1;
+    filter: blur(8px);
+    opacity: 0.6;
+  }
+
+  .hero p {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 580px;
+    margin-bottom: 40px;
+    animation: fadeSlide 1s ease-out 0.3s backwards;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeSlide 1s ease-out 0.5s backwards;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-deco {
+    position: absolute;
+    right: 5vw;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    opacity: 0.5;
+    writing-mode: vertical-rl;
+    letter-spacing: 0.3em;
+  }
+
+  /* KDO JSME */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--muted);
+    margin-bottom: 20px;
+    font-size: 1.02rem;
+  }
+
+  .about-text p strong {
+    color: var(--purple-bright);
+    font-weight: 600;
+  }
+
+  .info-box {
+    background: linear-gradient(145deg, var(--bg-2), rgba(15, 8, 24, 0.5));
+    border: 1px solid var(--border);
+    padding: 32px;
+    position: relative;
+  }
+
+  .info-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 60px; height: 2px;
+    background: var(--purple-bright);
+  }
+
+  .info-box h3 {
+    font-family: 'Bruno Ace SC', cursive;
+    font-size: 1.3rem;
+    margin-bottom: 24px;
+    letter-spacing: 0.05em;
+  }
+
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px dashed var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+  }
+
+  .info-row:last-child { border-bottom: none; }
+
+  .info-row .key {
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+  }
+
+  .info-row .val {
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  .info-row .val.highlight { color: var(--purple-bright); }
+
+  .info-row .val.online::before {
+    content: '●';
+    color: var(--success);
+    margin-right: 6px;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+
+  .connect-box {
+    margin-top: 24px;
+    padding: 16px 20px;
+    background: var(--bg);
+    border: 1px dashed var(--purple);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--purple-bright);
+    letter-spacing: 0.05em;
+    word-break: break-all;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .connect-box:hover {
+    background: rgba(157, 78, 221, 0.08);
+    box-shadow: 0 0 20px var(--purple-glow);
+  }
+
+  .connect-box::before {
+    content: '// připojit';
+    position: absolute;
+    top: -9px;
+    left: 16px;
+    background: var(--bg-2);
+    padding: 0 8px;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.2em;
+  }
+
+  .copy-hint {
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-top: 8px;
+    text-align: right;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  /* CO NABÍZÍME */
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .feature {
+    padding: 30px 28px;
+    background: linear-gradient(145deg, rgba(15, 8, 24, 0.8), rgba(7, 3, 13, 0.4));
+    border: 1px solid var(--border);
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feature:hover {
+    border-color: var(--purple);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -20px var(--purple-glow);
+  }
+
+  .feature-icon {
+    font-size: 2rem;
+    margin-bottom: 16px;
+    filter: drop-shadow(0 0 15px var(--purple-glow));
+  }
+
+  .feature h3 {
+    font-family: 'Bruno Ace SC', cursive;
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+    letter-spacing: 0.02em;
+  }
+
+  .feature p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 900px) {
+    .about { grid-template-columns: 1fr; gap: 40px; }
+    .hero-deco { display: none; }
+    .hero { padding: 100px 6vw 60px; min-height: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scanlines"></div>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="index.html" class="logo">
+    <span class="logo-dot"></span>
+    NEXCYZ RP
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html" class="active">Úvod</a></li>
+    <li><a href="novinky.html">Novinky</a></li>
+    <li><a href="pravidla.html">Pravidla</a></li>
+    <li><a href="frakce.html">Frakce</a></li>
+  </ul>
+  <button class="mobile-menu-btn" onclick="document.getElementById('navLinks').classList.toggle('active')">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">● SPUŠTĚNÍ 17. 4. 2026 · 18:00</div>
+    <h1>
+      <span class="line-1">VÍTEJ NA</span>
+      <span class="line-2" data-text="NEXCYZ RP">NEXCYZ RP</span>
+    </h1>
+    <p>
+      Český semi-whitelist FiveM roleplay server, kde se tvůj příběh teprve začíná psát. Místo, kde má každé rozhodnutí váhu a každá postava má svůj osud.
+    </p>
+    <div class="hero-cta">
+      <a href="pravidla.html" class="btn btn-primary">Přečíst pravidla →</a>
+      <a href="frakce.html" class="btn btn-secondary">Frakce na serveru</a>
+    </div>
+  </div>
+  <div class="hero-deco">// STATUS::READY</div>
+</section>
+
+<!-- KDO JSME -->
+<section id="kdo-jsme">
+  <div class="section-header">
+    <div class="section-number">/ 01 — O nás</div>
+    <h2 class="section-title">Kdo <span>jsme</span></h2>
+  </div>
+
+  <div class="about">
+    <div class="about-text">
+      <p>
+        <strong>NexcyzRP</strong> je český FiveM roleplay server postavený na férovém hraní, kvalitním RP a silných příbězích. Nejsme jen další server — jsme komunita, kde se lidi navzájem znají a kde má tvoje postava skutečný dopad na město.
+      </p>
+      <p>
+        Máme <strong>semi-whitelist</strong> systém, což znamená, že si hráče vybíráme. Jde nám o to, aby se tady hráli slušný RP a ne chaos. Každý nový hráč prochází krátkým schvalováním přes Discord, aby sis byl jistý, s kým budeš město sdílet.
+      </p>
+      <p>
+        Ať už tě láká uniforma <strong>LSPD</strong>, život v <strong>EMS</strong>, vlastní podnik nebo úplně jiná cesta — místo se najde. Připoj se a buduj něco, co bude mít paměť.
+      </p>
+    </div>
+
+    <div class="info-box">
+      <h3>Info o serveru</h3>
+      <div class="info-row">
+        <span class="key">Status</span>
+        <span class="val online">Online</span>
+      </div>
+      <div class="info-row">
+        <span class="key">Typ</span>
+        <span class="val">Semi-whitelist</span>
+      </div>
+      <div class="info-row">
+        <span class="key">Jazyk</span>
+        <span class="val">Čeština / Slovenština</span>
+      </div>
+      <div class="info-row">
+        <span class="key">Spuštění</span>
+        <span class="val highlight">17. 4. 2026 · 18:00</span>
+      </div>
+      <div class="info-row">
+        <span class="key">Platforma</span>
+        <span class="val">FiveM</span>
+      </div>
+
+      <div class="connect-box" onclick="copyConnect(this)" id="connectBox">connect 83.150.218.84:40032</div>
+      <div class="copy-hint" id="copyHint">Klikni pro zkopírování</div>
+    </div>
+  </div>
+</section>
+
+<!-- CO NABÍZÍME -->
+<section id="nabizime">
+  <div class="section-header">
+    <div class="section-number">/ 02 — Co nabízíme</div>
+    <h2 class="section-title">Proč <span>hrát tady</span></h2>
+    <p class="section-subtitle">Zaměřujeme se na kvalitu, ne kvantitu. Tady máš jistotu, že se s tebou nikdo nebude bavit jen proto, aby tě sejmul.</p>
+  </div>
+
+  <div class="features">
+    <div class="feature">
+      <div class="feature-icon">🎭</div>
+      <h3>Kvalitní RP</h3>
+      <p>Semi-whitelist drží úroveň. Každý hráč je ověřený, nikdo sem nepřišel jen sestřelit náhodné lidi.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">🏙️</div>
+      <h3>Žijící město</h3>
+      <p>Bary, servisy, policie, EMS — všechno na svým místě. Město dýchá i když nejsi online.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">⚖️</div>
+      <h3>Férová pravidla</h3>
+      <p>Jasná pravidla, jasný postih. Adminy zajímá příběh — ne vyhazování lidí bez důvodu.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">🚔</div>
+      <h3>Silné frakce</h3>
+      <p>LSPD, LSSD, EMS, DOJ — státní složky s reálnou strukturou. Gangy, podniky, vše má svůj prostor.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">💜</div>
+      <h3>Česká komunita</h3>
+      <p>Jsme malá, soudržná parta. Žádná tolerance pro toxicitu nebo trolling. Buď hrej, nebo jdi jinam.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">🔧</div>
+      <h3>Aktivní vývoj</h3>
+      <p>Pravidelné updaty, nový obsah, eventy. Server neustále rosteme podle zpětné vazby od hráčů.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-brand">NEXCYZ // RP</div>
+    <ul class="footer-links">
+      <li><a href="index.html">Úvod</a></li>
+      <li><a href="novinky.html">Novinky</a></li>
+      <li><a href="pravidla.html">Pravidla</a></li>
+      <li><a href="frakce.html">Frakce</a></li>
+    </ul>
+  </div>
+  <div class="copyright">
+    © 2026 NEXCYZ RP · SEMI-WHITELIST FIVEM SERVER · NOT AFFILIATED WITH ROCKSTAR GAMES
+  </div>
+</footer>
+
+<script>
+  // Mobile menu close
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('active');
+    });
+  });
+
+  // Copy connect command
+  function copyConnect(el) {
+    const text = el.textContent.trim();
+    navigator.clipboard.writeText(text).then(() => {
+      const hint = document.getElementById('copyHint');
+      hint.textContent = '✓ Zkopírováno';
+      hint.style.color = 'var(--success)';
+      setTimeout(() => {
+        hint.textContent = 'Klikni pro zkopírování';
+        hint.style.color = 'var(--muted)';
+      }, 2000);
+    });
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.feature, .info-box, .about-text').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>

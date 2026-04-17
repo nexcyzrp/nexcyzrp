@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Novinky — NexcyzRP</title>
+<meta name="description" content="Aktuální novinky ze serveru NexcyzRP. Spuštění 17. 4. 2026 v 18:00." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&family=Chakra+Petch:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* NEWS HIGHLIGHT (hlavní oznámení) */
+  .news-highlight {
+    margin-bottom: 60px;
+    background: linear-gradient(135deg, rgba(90, 24, 154, 0.35), rgba(15, 8, 24, 0.9));
+    border: 1px solid var(--purple);
+    padding: 50px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .news-highlight::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -20%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, var(--purple-glow) 0%, transparent 60%);
+    filter: blur(40px);
+    pointer-events: none;
+  }
+
+  .news-highlight > * { position: relative; z-index: 2; }
+
+  .highlight-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    background: rgba(199, 125, 255, 0.12);
+    border: 1px solid var(--purple-bright);
+    color: var(--purple-bright);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .highlight-badge::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--purple-bright);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--purple-bright);
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+
+  .news-highlight h2 {
+    font-family: 'Bruno Ace SC', cursive;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.05;
+    margin-bottom: 24px;
+  }
+
+  .news-highlight h2 span {
+    color: var(--purple-bright);
+    text-shadow: 0 0 30px var(--purple-glow);
+  }
+
+  .news-highlight p {
+    color: var(--white);
+    font-size: 1.1rem;
+    max-width: 700px;
+    margin-bottom: 20px;
+  }
+
+  .news-highlight p.muted {
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  /* COUNTDOWN */
+  .countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    max-width: 500px;
+    margin-top: 32px;
+  }
+
+  .countdown-box {
+    text-align: center;
+    padding: 20px 10px;
+    background: rgba(7, 3, 13, 0.7);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+  }
+
+  .countdown-number {
+    font-family: 'Bruno Ace SC', cursive;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    line-height: 1;
+    color: var(--purple-bright);
+    text-shadow: 0 0 20px var(--purple-glow);
+    margin-bottom: 8px;
+  }
+
+  .countdown-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .countdown-live {
+    grid-column: 1 / -1;
+    padding: 24px;
+    background: linear-gradient(135deg, rgba(128, 255, 218, 0.1), transparent);
+    border: 1px solid var(--success);
+    color: var(--success);
+    text-align: center;
+    font-family: 'Bruno Ace SC', cursive;
+    font-size: 1.3rem;
+    letter-spacing: 0.1em;
+    text-shadow: 0 0 20px var(--success);
+  }
+
+  /* INFO STRIP */
+  .info-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0;
+    margin: 40px 0;
+    border: 1px solid var(--border);
+  }
+
+  .info-item {
+    padding: 24px 28px;
+    border-right: 1px solid var(--border);
+    background: rgba(15, 8, 24, 0.4);
+  }
+
+  .info-item:last-child { border-right: none; }
+
+  .info-item-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .info-item-value {
+    font-family: 'Bruno Ace SC', cursive;
+    font-size: 1.2rem;
+    color: var(--purple-bright);
+  }
+
+  @media (max-width: 900px) {
+    .info-item { border-right: none; border-bottom: 1px solid var(--border); }
+    .info-item:last-child { border-bottom: none; }
+    .news-highlight { padding: 32px 24px; }
+  }
+
+  /* REGULAR NEWS GRID */
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+  }
+
+  .news-card {
+    background: linear-gradient(145deg, var(--bg-2), rgba(15, 8, 24, 0.5));
+    border: 1px solid var(--border);
+    padding: 30px;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .news-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--purple-bright), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .news-card:hover {
+    border-color: var(--purple);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -20px var(--purple-glow);
+  }
+
+  .news-card:hover::before { opacity: 1; }
+
+  .news-card.placeholder {
+    opacity: 0.5;
+    background: repeating-linear-gradient(
+      45deg,
+      var(--bg-2),
+      var(--bg-2) 10px,
+      rgba(15, 8, 24, 0.3) 10px,
+      rgba(15, 8, 24, 0.3) 20px
+    );
+  }
+
+  .news-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--purple-bright);
+    letter-spacing: 0.2em;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .news-tag {
+    padding: 3px 10px;
+    border: 1px solid var(--border);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    background: rgba(157, 78, 221, 0.1);
+  }
+
+  .news-card h3 {
+    font-family: 'Bruno Ace SC', cursive;
+    font-size: 1.3rem;
+    line-height: 1.2;
+    margin-bottom: 14px;
+    color: var(--white);
+  }
+
+  .news-card p {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.1em;
+    border: 1px dashed var(--border);
+  }
+</style>
+</head>
+<body>
+
+<div class="scanlines"></div>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="index.html" class="logo">
+    <span class="logo-dot"></span>
+    NEXCYZ RP
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Úvod</a></li>
+    <li><a href="novinky.html" class="active">Novinky</a></li>
+    <li><a href="pravidla.html">Pravidla</a></li>
+    <li><a href="frakce.html">Frakce</a></li>
+  </ul>
+  <button class="mobile-menu-btn" onclick="document.getElementById('navLinks').classList.toggle('active')">☰</button>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="breadcrumb"><a href="index.html">Úvod</a> / Novinky</div>
+  <h1>Novinky <span>ze serveru</span></h1>
+  <p>Všechno důležité ze světa NexcyzRP. Updaty, eventy, oznámení — tady to najdeš první.</p>
+</div>
+
+<!-- NEWS CONTENT -->
+<section>
+  <!-- HLAVNÍ OZNÁMENÍ -->
+  <div class="news-highlight">
+    <div class="highlight-badge">Velké oznámení</div>
+    <h2>Spouštíme server v pátek <span>17. 4. 2026</span> v 18:00</h2>
+    <p>
+      Po dlouhé přípravě jsme konečně tady. NexcyzRP otevírá brány v pátek 17. dubna 2026 v 18:00. Připoj se mezi prvními a pomoz nám vybudovat město od základů.
+    </p>
+    <p class="muted">
+      Doporučujeme si předem přečíst <a href="pravidla.html" style="color: var(--purple-bright);">pravidla</a> a podat si whitelist přihlášku, aby ses mohl/a připojit hned po spuštění.
+    </p>
+
+    <!-- Info strip -->
+    <div class="info-strip">
+      <div class="info-item">
+        <div class="info-item-label">Datum</div>
+        <div class="info-item-value">17. 4. 2026</div>
+      </div>
+      <div class="info-item">
+        <div class="info-item-label">Den</div>
+        <div class="info-item-value">Pátek</div>
+      </div>
+      <div class="info-item">
+        <div class="info-item-label">Čas</div>
+        <div class="info-item-value">18:00</div>
+      </div>
+      <div class="info-item">
+        <div class="info-item-label">Typ</div>
+        <div class="info-item-value">Semi-WL</div>
+      </div>
+    </div>
+
+    <!-- COUNTDOWN -->
+    <div class="countdown" id="countdown">
+      <div class="countdown-box">
+        <div class="countdown-number" id="days">—</div>
+        <div class="countdown-label">Dní</div>
+      </div>
+      <div class="countdown-box">
+        <div class="countdown-number" id="hours">—</div>
+        <div class="countdown-label">Hodin</div>
+      </div>
+      <div class="countdown-box">
+        <div class="countdown-number" id="minutes">—</div>
+        <div class="countdown-label">Minut</div>
+      </div>
+      <div class="countdown-box">
+        <div class="countdown-number" id="seconds">—</div>
+        <div class="countdown-label">Sekund</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DALŠÍ NOVINKY -->
+  <div class="section-header" style="margin-top: 60px;">
+    <div class="section-number">/ Další novinky</div>
+    <h2 class="section-title" style="font-size: clamp(1.5rem, 3vw, 2.2rem);">Další <span>aktualizace</span></h2>
+  </div>
+
+  <div class="empty-state">
+    // Čekej na další updaty po spuštění serveru
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-brand">NEXCYZ // RP</div>
+    <ul class="footer-links">
+      <li><a href="index.html">Úvod</a></li>
+      <li><a href="novinky.html">Novinky</a></li>
+      <li><a href="pravidla.html">Pravidla</a></li>
+      <li><a href="frakce.html">Frakce</a></li>
+    </ul>
+  </div>
+  <div class="copyright">
+    © 2026 NEXCYZ RP · SEMI-WHITELIST FIVEM SERVER · NOT AFFILIATED WITH ROCKSTAR GAMES
+  </div>
+</footer>
+
+<script>
+  // Mobile menu close
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('active');
+    });
+  });
+
+  // COUNTDOWN to 17.4.2026 18:00
+  const launchDate = new Date('2026-04-17T18:00:00+02:00').getTime();
+
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const diff = launchDate - now;
+
+    if (diff <= 0) {
+      document.getElementById('countdown').innerHTML =
+        '<div class="countdown-live">⚡ SERVER JE ŽIVÝ · PŘIPOJ SE TEĎ ⚡</div>';
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById('days').textContent = String(days).padStart(2, '0');
+    document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+    document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Frakce — NexcyzRP</title>
+<meta name="description" content="Všechny frakce a podniky na serveru NexcyzRP. Státní složky, mechanici, bary a další." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&family=Chakra+Petch:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .category {
+    margin-bottom: 60px;
+  }
+
+  .category-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .category-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--purple-bright);
+    letter-spacing: 0.25em;
+    padding: 4px 12px;
+    border: 1px solid var(--border);
+    background: rgba(157, 78, 221, 0.08);
+  }
+
+  .category-title {
+    font-family: 'Bruno Ace SC', cursive;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    letter-spacing: 0.02em;
+    color: var(--white);
+  }
+
+  .category-title span {
+    color: var(--purple-bright);
+    text-shadow: 0 0 20px var(--purple-glow);
+  }
+
+  .category-desc {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+    max-width: 700px;
+  }
+
+  /* GRID */
+  .faction-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  .faction-card {
+    padding: 28px 24px;
+    background: linear-gradient(180deg, rgba(157, 78, 221, 0.06), transparent);
+    border: 1px solid var(--border);
+    text-align: center;
+    transition: all 0.4s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .faction-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    width: 0; height: 2px;
+    background: var(--purple-bright);
+    transition: all 0.4s;
+    transform: translateX(-50%);
+  }
+
+  .faction-card:hover {
+    background: linear-gradient(180deg, rgba(157, 78, 221, 0.18), rgba(90, 24, 154, 0.05));
+    border-color: var(--purple-bright);
+    transform: translateY(-4px);
+    box-shadow: 0 15px 30px -15px var(--purple-glow);
+  }
+
+  .faction-card:hover::before { width: 60px; }
+
+  .faction-card.available {
+    border-style: dashed;
+    border-color: var(--warn);
+  }
+
+  .faction-card.available::after {
+    content: 'VOLNÉ';
+    position: absolute;
+    top: 10px; right: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--warn);
+    padding: 2px 8px;
+    border: 1px solid var(--warn);
+    letter-spacing: 0.2em;
+    background: rgba(255, 183, 3, 0.08);
+  }
+
+  .faction-icon {
+    font-size: 2.2rem;
+    margin-bottom: 14px;
+    filter: drop-shadow(0 0 12px var(--purple-glow));
+  }
+
+  .faction-name {
+    font-family: 'Bruno Ace SC', cursive;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .faction-desc {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* State faction - special variant */
+  .faction-card.state {
+    background: linear-gradient(180deg, rgba(90, 24, 154, 0.2), rgba(15, 8, 24, 0.5));
+    border-color: var(--purple);
+  }
+
+  .faction-card.state:hover {
+    background: linear-gradient(180deg, rgba(157, 78, 221, 0.3), rgba(90, 24, 154, 0.1));
+    border-color: var(--purple-bright);
+  }
+
+  /* INFO SECTION */
+  .faction-info {
+    margin-top: 60px;
+    padding: 40px;
+    background: linear-gradient(135deg, rgba(90, 24, 154, 0.15), rgba(15, 8, 24, 0.7));
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .faction-info::before {
+    content: '';
+    position: absolute;
+    top: -30%; right: -10%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, var(--purple-glow) 0%, transparent 60%);
+    filter: blur(60px);
+    pointer-events: none;
+  }
+
+  .faction-info h2 {
+    font-family: 'Bruno Ace SC', cursive;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .faction-info h2 span {
+    color: var(--purple-bright);
+  }
+
+  .faction-info p {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 700px;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .faction-info ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .faction-info ul li {
+    position: relative;
+    padding-left: 22px;
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+  }
+
+  .faction-info ul li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--purple-bright);
+    font-weight: bold;
+  }
+
+  .faction-info strong {
+    color: var(--white);
+  }
+
+  /* Stats strip */
+  .stats-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0;
+    margin: 40px 0 60px;
+    border: 1px solid var(--border);
+    background: var(--bg-2);
+  }
+
+  .stat {
+    padding: 24px 20px;
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .stat:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Bruno Ace SC', cursive;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--purple-bright);
+    text-shadow: 0 0 20px var(--purple-glow);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 700px) {
+    .stat { border-right: none; border-bottom: 1px solid var(--border); }
+    .stat:last-child { border-bottom: none; }
+    .faction-info { padding: 28px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scanlines"></div>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="index.html" class="logo">
+    <span class="logo-dot"></span>
+    NEXCYZ RP
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Úvod</a></li>
+    <li><a href="novinky.html">Novinky</a></li>
+    <li><a href="pravidla.html">Pravidla</a></li>
+    <li><a href="frakce.html" class="active">Frakce</a></li>
+  </ul>
+  <button class="mobile-menu-btn" onclick="document.getElementById('navLinks').classList.toggle('active')">☰</button>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="breadcrumb"><a href="index.html">Úvod</a> / Frakce</div>
+  <h1>Frakce <span>a podniky</span></h1>
+  <p>Přehled všech frakcí, státních složek, servisů a podniků na serveru NexcyzRP. Každá má svou roli ve městě.</p>
+</div>
+
+<section>
+  <!-- STATS -->
+  <div class="stats-strip">
+    <div class="stat">
+      <div class="stat-num">4</div>
+      <div class="stat-lbl">Státní složky</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">9</div>
+      <div class="stat-lbl">Servisy</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">9</div>
+      <div class="stat-lbl">Podniky</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">22</div>
+      <div class="stat-lbl">Celkem</div>
+    </div>
+  </div>
+
+  <!-- STÁTNÍ SLOŽKY -->
+  <div class="category">
+    <div class="category-header">
+      <span class="category-number">/ 01</span>
+      <h2 class="category-title">Státní <span>složky</span></h2>
+    </div>
+    <p class="category-desc">Stát a jeho ozbrojené složky. Pilíř města, bez kterého by se zhroutilo. Nábor probíhá přes ticket na Discordu.</p>
+
+    <div class="faction-grid">
+      <div class="faction-card state">
+        <div class="faction-icon">🚔</div>
+        <div class="faction-name">LSPD</div>
+        <div class="faction-desc">Police Department</div>
+      </div>
+      <div class="faction-card state">
+        <div class="faction-icon">🤠</div>
+        <div class="faction-name">LSSD</div>
+        <div class="faction-desc">Sheriff Department</div>
+      </div>
+      <div class="faction-card state">
+        <div class="faction-icon">🚑</div>
+        <div class="faction-name">EMS</div>
+        <div class="faction-desc">Medical Service</div>
+      </div>
+      <div class="faction-card state">
+        <div class="faction-icon">⚖️</div>
+        <div class="faction-name">DOJ</div>
+        <div class="faction-desc">Department of Justice</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTOSERVISY -->
+  <div class="category">
+    <div class="category-header">
+      <span class="category-number">/ 02</span>
+      <h2 class="category-title">Servisy <span>a autosalóny</span></h2>
+    </div>
+    <p class="category-desc">Mechanické dílny, autosalóny a tuningové garáže po celém městě. Tady se auta opravují, ladí a prodávají.</p>
+
+    <div class="faction-grid">
+      <div class="faction-card">
+        <div class="faction-icon">🔧</div>
+        <div class="faction-name">Bennys</div>
+        <div class="faction-desc">Tuning workshop</div>
+      </div>
+      <div class="faction-card">
+        <div class="faction-icon">🛠️</div>
+        <div class="faction-name">Auto Care</div>
+        <div class="faction-desc">Mechanic</div>
+      </div>
+      <div class="faction-card">
+        <div class="faction-icon">🏎️</div>
+        <div class="faction-name">Exotic</div>
+        <div class="faction-desc">Luxury dealership</div>
+      </div>
+      <div class="faction-card">
+        <div class="faction-icon">🏁</div>
+        <div class="faction-name">Redline</div>
+        <div class="faction-desc">Performance shop</div>
+      </div>
+      <div class="faction-card">
+        <div class="faction-icon">⚙️</div>
+        <div class="faction-name">Tuners Shop</div>
+        <div class="faction-desc">Tuning parts</div>
+      </div>
+      <div class="faction-card">
+        <div class="faction-icon">🎨</div>
+        <div class="faction-name">Los Santos Customs</div>
+        <div class="faction-desc">Customization</div>
+      </div>
+      <div class="faction-card">
+        <div class="faction-icon">🚗</div>
+        <div class="faction-name">Hayes</div>
+        <div class="faction-desc">Car dealership</div>
+      </div>
+      <div class="faction-card">
+        <div class="faction-icon">🏜️</div>
+        <div class="faction-name">Sandy Fix</div>
+        <div class="faction-desc">Sandy Shores mechanic</div>
+      </div>
+      <div class="faction-card">
+        <div class="faction-icon">🌲</div>
+        <div class="faction-name">Paleto Fix</div>
+        <div class="faction-desc">Paleto Bay mechanic</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PODNIKY -->
+  <div class="category">
+    <div class="category-header">
+      <span class="category-number">/ 03</span>
+      <h2 class="category-title">Podniky <span>a bary</span></h2>
+    </div>
+    <p class="category-desc">Místa, kde se pije, tancuje, baví. Srdce nočního i denního života ve městě. Některé podniky jsou volné a čekají na majitele.</p>
+
+    <div class="faction-grid">
+      <div class="faction-card">
+        <div class="faction-icon">🍷</div>
+        <div class="faction-name">Marlowe Vineyards</div>
+        <div class="faction-desc">Vinařství</div>
+      </div>
+      <div class="faction-card">
+        <div class="faction-icon">🍺</div>
+        <div class="faction-name">Yellow Jack</div>
+        <div class="faction-desc">Bar</div>
+      </div>
+      <div class="faction-card">
+        <div class="faction-icon">🦄</div>
+        <div class="faction-name">Vanilla Unicorn</div>
+        <div class="faction-desc">Nightclub</div>
+      </div>
+      <div class="faction-card available">
+        <div class="faction-icon">🌯</div>
+        <div class="faction-name">Los Buritos</div>
+        <div class="faction-desc">Fast food</div>
+      </div>
+      <div class="faction-card">
+        <div class="faction-icon">🏝️</div>
+        <div class="faction-name">Bahama Mamas</div>
+        <div class="faction-desc">Beach bar</div>
+      </div>
+      <div class="faction-card">
+        <div class="faction-icon">🥃</div>
+        <div class="faction-name">Salieri Bar</div>
+        <div class="faction-desc">Classic bar</div>
+      </div>
+      <div class="faction-card">
+        <div class="faction-icon">🌵</div>
+        <div class="faction-name">Tequila-la</div>
+        <div class="faction-desc">Tequila bar</div>
+      </div>
+      <div class="faction-card">
+        <div class="faction-icon">🍔</div>
+        <div class="faction-name">Burger Shot</div>
+        <div class="faction-desc">Fast food</div>
+      </div>
+      <div class="faction-card">
+        <div class="faction-icon">💊</div>
+        <div class="faction-name">Benefactor</div>
+        <div class="faction-desc">Dealership</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFO BOX -->
+  <div class="faction-info">
+    <h2>Jak se <span>přidat</span> k frakci?</h2>
+    <p>Pokud tě nějaká frakce zaujala a chceš se k ní přidat, postupuj takto:</p>
+    <ul>
+      <li><strong>Státní složky (LSPD, LSSD, EMS, DOJ)</strong> — podej si přihlášku přes ticket na Discordu. Probíhá interview.</li>
+      <li><strong>Servisy a podniky</strong> — kontaktuj majitele / vedení dané frakce nebo napiš ticket.</li>
+      <li><strong>Volné podniky</strong> — označené „VOLNÉ" se dají získat. Napiš na Discord ticket s konceptem, jak bys podnik vedl.</li>
+      <li><strong>Gang / nelegální frakce</strong> — přijmutí do nelegální frakce automaticky schvaluje CK. Zvaž pořádně.</li>
+    </ul>
+    <p style="margin-top: 16px;">Všechny pozice, práce a frakce musí být schváleny vedením přes ticket. Detaily najdeš v <a href="pravidla.html#frakce-pravidla" style="color: var(--purple-bright); text-decoration: underline;">pravidlech</a>.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-brand">NEXCYZ // RP</div>
+    <ul class="footer-links">
+      <li><a href="index.html">Úvod</a></li>
+      <li><a href="novinky.html">Novinky</a></li>
+      <li><a href="pravidla.html">Pravidla</a></li>
+      <li><a href="frakce.html">Frakce</a></li>
+    </ul>
+  </div>
+  <div class="copyright">
+    © 2026 NEXCYZ RP · SEMI-WHITELIST FIVEM SERVER · NOT AFFILIATED WITH ROCKSTAR GAMES
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('active');
+    });
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.05 });
+
+  document.querySelectorAll('.faction-card, .stat').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = `opacity 0.5s ease ${i * 0.03}s, transform 0.5s ease ${i * 0.03}s`;
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>

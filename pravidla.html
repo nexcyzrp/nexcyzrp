@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pravidla — NexcyzRP</title>
+<meta name="description" content="Kompletní pravidla serveru NexcyzRP. Přečti si je před připojením." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&family=Chakra+Petch:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .rules-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 60px;
+    padding: 60px 8vw;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* SIDEBAR TOC */
+  .toc {
+    position: sticky;
+    top: 110px;
+    height: fit-content;
+    max-height: calc(100vh - 130px);
+    overflow-y: auto;
+    padding-right: 16px;
+    border-right: 1px solid var(--border);
+  }
+
+  .toc-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--purple-bright);
+    letter-spacing: 0.25em;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+
+  .toc ul {
+    list-style: none;
+  }
+
+  .toc ul li {
+    margin-bottom: 2px;
+  }
+
+  .toc ul a {
+    display: block;
+    padding: 8px 0;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
+    border-left: 2px solid transparent;
+    padding-left: 14px;
+    transition: all 0.2s;
+  }
+
+  .toc ul a:hover,
+  .toc ul a.active {
+    color: var(--purple-bright);
+    border-left-color: var(--purple-bright);
+    background: rgba(157, 78, 221, 0.05);
+  }
+
+  .toc::-webkit-scrollbar { width: 4px; }
+  .toc::-webkit-scrollbar-track { background: transparent; }
+  .toc::-webkit-scrollbar-thumb { background: var(--purple-deep); border-radius: 2px; }
+
+  /* CONTENT */
+  .rules-content { min-width: 0; }
+
+  .rules-content > h2 {
+    font-family: 'Bruno Ace SC', cursive;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    letter-spacing: 0.01em;
+    margin: 60px 0 30px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--white);
+    scroll-margin-top: 100px;
+  }
+
+  .rules-content > h2:first-of-type { margin-top: 0; }
+
+  .rules-content > h2::before {
+    content: attr(data-prefix) ' // ';
+    color: var(--purple-bright);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8em;
+    margin-right: 8px;
+    letter-spacing: 0.1em;
+  }
+
+  /* Rule block */
+  .rule {
+    padding: 22px 26px;
+    background: rgba(15, 8, 24, 0.5);
+    border-left: 2px solid var(--purple);
+    margin-bottom: 14px;
+    transition: all 0.3s;
+  }
+
+  .rule:hover {
+    background: rgba(157, 78, 221, 0.08);
+    border-left-color: var(--purple-bright);
+    border-left-width: 4px;
+  }
+
+  .rule h3 {
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .rule h3 .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--purple-bright);
+    background: rgba(157, 78, 221, 0.12);
+    padding: 2px 8px;
+    border: 1px solid var(--border);
+    letter-spacing: 0.15em;
+    font-weight: 400;
+    text-transform: uppercase;
+  }
+
+  .rule p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    margin-bottom: 6px;
+  }
+
+  .rule p:last-child { margin-bottom: 0; }
+
+  .rule p strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .rule ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 10px;
+  }
+
+  .rule ul li {
+    position: relative;
+    padding-left: 22px;
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin-bottom: 6px;
+  }
+
+  .rule ul li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--purple-bright);
+    font-weight: bold;
+  }
+
+  .rule-example {
+    margin-top: 12px;
+    padding: 12px 16px;
+    background: var(--bg);
+    border: 1px dashed var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--purple-bright);
+  }
+
+  .rule-example::before {
+    content: '// Příklad';
+    display: block;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.2em;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+
+  .warn-box {
+    padding: 20px 24px;
+    background: linear-gradient(135deg, rgba(255, 77, 109, 0.1), transparent);
+    border-left: 3px solid var(--danger);
+    margin: 16px 0;
+  }
+
+  .warn-box h4 {
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    color: var(--danger);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.9rem;
+  }
+
+  .warn-box p,
+  .warn-box li { color: var(--white) !important; }
+
+  .warn-box ul li::before { color: var(--danger) !important; }
+
+  .intro-box {
+    padding: 24px 28px;
+    background: linear-gradient(145deg, rgba(90, 24, 154, 0.2), rgba(15, 8, 24, 0.5));
+    border: 1px solid var(--border);
+    margin-bottom: 30px;
+  }
+
+  .intro-box p {
+    color: var(--white);
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+  }
+
+  .intro-box p:last-child { margin-bottom: 0; }
+
+  /* Mobile TOC toggle */
+  .toc-toggle {
+    display: none;
+    width: 100%;
+    padding: 14px 20px;
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    color: var(--white);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    cursor: pointer;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    text-align: left;
+  }
+
+  .toc-toggle::after {
+    content: '▼';
+    float: right;
+    transition: transform 0.3s;
+  }
+
+  .toc-toggle.open::after { transform: rotate(180deg); }
+
+  @media (max-width: 1000px) {
+    .rules-layout {
+      grid-template-columns: 1fr;
+      gap: 0;
+      padding: 40px 6vw;
+    }
+
+    .toc {
+      position: static;
+      max-height: none;
+      border-right: none;
+      padding-right: 0;
+      margin-bottom: 30px;
+      display: none;
+    }
+
+    .toc.open { display: block; }
+
+    .toc-toggle { display: block; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scanlines"></div>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="index.html" class="logo">
+    <span class="logo-dot"></span>
+    NEXCYZ RP
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Úvod</a></li>
+    <li><a href="novinky.html">Novinky</a></li>
+    <li><a href="pravidla.html" class="active">Pravidla</a></li>
+    <li><a href="frakce.html">Frakce</a></li>
+  </ul>
+  <button class="mobile-menu-btn" onclick="document.getElementById('navLinks').classList.toggle('active')">☰</button>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="breadcrumb"><a href="index.html">Úvod</a> / Pravidla</div>
+  <h1>Pravidla <span>serveru</span></h1>
+  <p>Pečlivě si prostuduj pravidla před připojením na server. Jejich neznalost neomlouvá a nerespektování vede k trestům. Respektuj RP ostatních hráčů a férové hraní.</p>
+</div>
+
+<!-- LAYOUT -->
+<div class="rules-layout">
+
+  <!-- TOC -->
+  <aside class="toc" id="toc">
+    <button class="toc-toggle" onclick="document.getElementById('toc').classList.toggle('open'); this.classList.toggle('open')">Obsah pravidel</button>
+    <div class="toc-title">Obsah</div>
+    <ul>
+      <li><a href="#zakladni-pojmy">Základní pojmy RP</a></li>
+      <li><a href="#rp-prikazy">RP příkazy</a></li>
+      <li><a href="#ooc-chat">OOC chat</a></li>
+      <li><a href="#zakladni-pravidla">Základní RP pravidla</a></li>
+      <li><a href="#combat">Combat pravidla</a></li>
+      <li><a href="#passive-rp">Passive RP</a></li>
+      <li><a href="#inventar">Inventář a looting</a></li>
+      <li><a href="#pk-ck">PK a CK</a></li>
+      <li><a href="#frakce-pravidla">Frakce a státní složky</a></li>
+      <li><a href="#gangy">Gangy</a></li>
+      <li><a href="#vykradani">Vykrádání</a></li>
+      <li><a href="#unosy">Držení osob a únosy</a></li>
+      <li><a href="#ostatni">Peace Time &amp; ostatní</a></li>
+      <li><a href="#zaver">Závěr</a></li>
+    </ul>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="rules-content">
+
+    <div class="intro-box">
+      <p><strong>Před přečtením:</strong> Tato pravidla platí pro všechny hráče bez výjimky. Jsou závazná a slouží k udržení kvality roleplaye.</p>
+      <p>Admin tým má právo rozhodnout o sporných situacích a pravidla může upravovat. O změnách tě budeme informovat na Discordu.</p>
+    </div>
+
+    <!-- 01 ZÁKLADNÍ POJMY -->
+    <h2 id="zakladni-pojmy" data-prefix="01">Základní pojmy RP</h2>
+
+    <div class="rule">
+      <h3>RP <span class="tag">Roleplay</span></h3>
+      <p>Hraní za postavu s fiktivním příběhem. Hráč se snaží co nejvíce vžít do role a zůstat v charakteru, čímž do určité míry simuluje reálný život.</p>
+    </div>
+
+    <div class="rule">
+      <h3>IC <span class="tag">In Character</span></h3>
+      <p>Veškeré chování a dění postavy v rámci hry. Jedná se o vše, co se odehrává „ve hře".</p>
+    </div>
+
+    <div class="rule">
+      <h3>OOC <span class="tag">Out of Character</span></h3>
+      <p>Komunikace a jednání mimo herní charakter. Situace mimo RP.</p>
+    </div>
+
+    <!-- 02 RP PŘÍKAZY -->
+    <h2 id="rp-prikazy" data-prefix="02">RP příkazy</h2>
+
+    <div class="rule">
+      <h3>/me</h3>
+      <p>Slouží k popisu činností, které hra neumí zobrazit animací. Příkaz je psán ve třetí osobě.</p>
+      <div class="rule-example">/me otevírá peněženku<br>/me pokládá krabici na stůl</div>
+    </div>
+
+    <div class="rule">
+      <h3>/do</h3>
+      <p>Slouží k popisu okolností, stavu nebo k vyžádání reakce jiného hráče.</p>
+      <div class="rule-example">/do Jaký je stav?<br>/do Je cítit alkohol?</div>
+      <p style="margin-top: 12px;"><strong>Pravidla pro /do:</strong></p>
+      <ul>
+        <li>Nesmí obsahovat lži</li>
+        <li>Nesmí vyjadřovat emoce, myšlenky ani pocity postavy</li>
+      </ul>
+    </div>
+
+    <div class="rule">
+      <h3>/try</h3>
+      <p>Slouží k náhodnému určení výsledku (ANO / NE) v nejistých situacích.</p>
+    </div>
+
+    <div class="rule">
+      <h3>/doc</h3>
+      <p>Slouží k odpočtu času u činností (např. ošetření, opravy).</p>
+    </div>
+
+    <div class="rule">
+      <h3>/zde</h3>
+      <p>Označuje, že se něco nachází na daném místě (na zemi, u postavy apod.).</p>
+    </div>
+
+    <div class="rule">
+      <h3>/unos</h3>
+      <p>Povinný příkaz při únosu na veřejnosti.</p>
+    </div>
+
+    <!-- 03 OOC CHAT -->
+    <h2 id="ooc-chat" data-prefix="03">OOC chat</h2>
+
+    <div class="rule">
+      <h3>Používání OOC chatu</h3>
+      <p>OOC chat je povolen pouze v nezbytných případech.</p>
+      <p style="margin-top: 10px;"><strong>Povolené:</strong></p>
+      <ul>
+        <li>Technické problémy (crash, bug)</li>
+        <li>Krátká organizační sdělení (nutné minimum)</li>
+      </ul>
+      <div class="warn-box">
+        <h4>⚠ Zakázané</h4>
+        <ul>
+          <li>Vysvětlování RP situací</li>
+          <li>Řešení konfliktů</li>
+          <li>Radění ostatním hráčům</li>
+          <li>Upozorňování na pravidla během RP</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 04 ZÁKLADNÍ RP PRAVIDLA -->
+    <h2 id="zakladni-pravidla" data-prefix="04">Základní RP pravidla</h2>
+
+    <div class="rule">
+      <h3>KOS <span class="tag">Kill on Sight</span></h3>
+      <p>Zabití hráče bez předešlé RP interakce je zakázáno. Aby jste někoho mohli zabít bez předešlé interakce, musíte mít RP důvod (např. berou vám kamaráda policisti a aby jste tomu zabránili, tak se domluvíte přes vysílačku, že dorazíš na místo a postřílíš je).</p>
+    </div>
+
+    <div class="rule">
+      <h3>Mixing</h3>
+      <p>Přenášení OOC informací do IC nebo mezi postavami je zakázáno.</p>
+    </div>
+
+    <div class="rule">
+      <h3>Metagaming</h3>
+      <p>Využívání OOC informací v IC. Stream sniping je považován za metagaming.</p>
+      <div class="rule-example">Informování ostatních přes externí aplikace o probíhající RP situaci.</div>
+    </div>
+
+    <div class="rule">
+      <h3>Powergaming</h3>
+      <p>Využívání nereálných schopností nebo herních mechanik.</p>
+      <div class="rule-example">/me zvedá kamion</div>
+    </div>
+
+    <div class="rule">
+      <h3>NVL <span class="tag">Not Valuing Life</span></h3>
+      <p>Hráč si musí vážit života své postavy a adekvátně RPit strach. Pokud se někde střílí, tak automaticky nebudu jezdit ke střelbě.</p>
+    </div>
+
+    <div class="rule">
+      <h3>Třetí strana</h3>
+      <p>Pokud je nějaká vykrádačka, střelba, akce apod., tak nemůžete jako třetí strana přijít na akci a začít nějakým způsobem narušovat RP akci.</p>
+    </div>
+
+    <div class="rule">
+      <h3>Bush Camping</h3>
+      <p>Zakázáno používat keře a vysoké trávy k tomu, aby jste se schovali před druhou stranou.</p>
+    </div>
+
+    <div class="rule">
+      <h3>Fear RP</h3>
+      <p>Znázornění strachu ze situací ohrožujících postavu (ztráta života, svobody, práce apod.).</p>
+      <ul>
+        <li>Gun Fear</li>
+        <li>Cop Fear</li>
+        <li>Jail Fear</li>
+        <li>Job Fear</li>
+        <li>Dog Fear</li>
+        <li>Hood Fear</li>
+      </ul>
+    </div>
+
+    <div class="rule">
+      <h3>Fail RP</h3>
+      <p>Nelogické nebo nereálné chování, které narušuje RP (trolling, vystoupení z loru, nerespektování hierarchie).</p>
+    </div>
+
+    <div class="rule">
+      <h3>Gross RP</h3>
+      <p>Extrémní nebo nechutné RP (silné ubližování na zdraví) je povoleno pouze se souhlasem všech zúčastněných hráčů. Souhlas lze kdykoliv odvolat.</p>
+      <div class="warn-box">
+        <h4>⚠ Absolutně zakázaný obsah</h4>
+        <ul>
+          <li>Rasismus</li>
+          <li>Znásilnění</li>
+          <li>Pedofilie</li>
+          <li>Nehumánní a extrémní obsah</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rule">
+      <h3>Trash RP</h3>
+      <p>Toxicita, trolling, zbytečné vyhrocování situací a snaha řešit vše střelbou. Trash RP se vztahuje i pro státní složky — např. když utíkáte, tak vás nebude PD střílet kvůli tomu, že utíkáte, ale bude se snažit použít třeba taser.</p>
+    </div>
+
+    <div class="rule">
+      <h3>Pussy Hunting</h3>
+      <p>Cílené vyhledávání slabších hráčů nebo situací pouze za účelem dominance bez RP důvodu. Cílené pronásledování opačného pohlaví.</p>
+    </div>
+
+    <div class="rule">
+      <h3>RDM <span class="tag">Random Deathmatch</span></h3>
+      <p>Bezdůvodné zabíjení hráčů je zakázáno.</p>
+    </div>
+
+    <div class="rule">
+      <h3>Trashtalking</h3>
+      <p>Zbytečné nadávání a nevhodné chování je zakázáno.</p>
+    </div>
+
+    <div class="rule">
+      <h3>Vyhýbání RP</h3>
+      <p>Pokus o vyhnutí RP akce — např. neodpovídat na /do atd.</p>
+    </div>
+
+    <div class="rule">
+      <h3>VDM <span class="tag">Vehicle Deathmatch</span></h3>
+      <p>Používání vozidla jako zbraně bez RP důvodu je zakázáno. Nemůžete vozidlo použít do narážení ostatních vozidel hráčů nebo objektů. Pro VDM nemůžete mít IC důvod — pravidlo se nesmí dělat za jakýchkoliv okolností. Pro PD/SD je např. PIT manévr výjimkou.</p>
+    </div>
+
+    <div class="rule">
+      <h3>Non-RP Driving</h3>
+      <p>Jízda v nevhodném terénu s nevhodným vozidlem nebo s těžce poškozeným vozidlem.</p>
+    </div>
+
+    <div class="rule">
+      <h3>Non-RP Injuries</h3>
+      <p>Ignorování vážných zranění je zakázáno. Postava se musí chovat adekvátně ke zraněním. Injuries se musí RPit jak přes OOC chat, tak i přes IC mikrofon.</p>
+    </div>
+
+    <div class="rule">
+      <h3>Water Evading</h3>
+      <p>Využívání vody / oceánu k vyhnutí se RP situaci je zakázáno.</p>
+    </div>
+
+    <div class="rule">
+      <h3>Ninja Jacking</h3>
+      <p>Krádež NPC vozidla bez adekvátního zaRPení je zakázána. Přísný zákaz krádeže vozidel ostatních hráčů a státních složek. Pokud se jedná o RP situaci, kdy nemáte jinou možnost jak se dostat z akce, může být udělena výjimka.</p>
+    </div>
+
+    <div class="rule">
+      <h3>Bugy</h3>
+      <p>Zneužívání bugů je zakázáno. Bugy musí být RPeny. Pro bugy se berou zneužívání animací, max. počet použití je 1.</p>
+    </div>
+
+    <div class="rule">
+      <h3>Dodatečné modifikace</h3>
+      <p>Používání nepovolených modifikací je zakázáno.</p>
+    </div>
+
+    <!-- 05 COMBAT -->
+    <h2 id="combat" data-prefix="05">Combat pravidla</h2>
+
+    <div class="rule">
+      <h3>Combat Log</h3>
+      <p>Odpojení z RP za účelem vyhnutí se následkům je zakázáno.</p>
+      <ul>
+        <li>Po RP akci je hráč povinen zůstat připojen dle pravidel serveru (30 minut)</li>
+        <li>Při technických potížích je hráč povinen se vrátit nebo informovat admin tým</li>
+      </ul>
+    </div>
+
+    <div class="rule">
+      <h3>Combat Comeback</h3>
+      <p>Návrat do probíhající RP akce po PK není povolen. Návrat do přestřelky po tom, co jste z ní ujeli, je zakázáno — musíte RPit passive a už dávno by tam bylo několik PD.</p>
+    </div>
+
+    <div class="rule">
+      <h3>Cop Baiting</h3>
+      <p>Úmyslné provokování státních složek bez RP důvodu je zakázáno. Za cop baiting se považuje začít vykrádat jen z toho důvodu, aby jste mohli státní složky střílet.</p>
+    </div>
+
+    <div class="rule">
+      <h3>Pointless Shooting</h3>
+      <p>Nesmyslné střílení bez RP kontextu je zakázáno.</p>
+    </div>
+
+    <div class="rule">
+      <h3>PVP omezení</h3>
+      <ul>
+        <li>Je zakázáno střílet z neprůstřelného vozidla</li>
+        <li>Je zakázáno zneužívat kapotu / kufr ke krytí proti střelbě</li>
+      </ul>
+    </div>
+
+    <!-- 06 PASSIVE RP -->
+    <h2 id="passive-rp" data-prefix="06">Passive RP</h2>
+
+    <div class="rule">
+      <h3>Základní pravidla passive</h3>
+      <p>Město je považováno za zalidněné. Hráči musí jednat s ohledem na přítomnost NPC obyvatel.</p>
+      <p>Nemůžete passive zneužít pro to, aby jste se schovali před akcí.</p>
+      <p>Passive RP není SAFEZONE. Nelegální aktivity mohou probíhat po celé mapě kromě hard passive zóny.</p>
+    </div>
+
+    <div class="rule">
+      <h3>Rychlá akce</h3>
+      <p>Rychlá akce slouží k rychlému unesení civilisty, max. časové rozmezí je 15 sekund (toto časové rozmezí se startuje od doby, kdy začne únosce vyhrožovat osobě, aby nastoupila nebo nějakým způsobem plnit pokyny unášejícího). Musí být po únosu zaRPeno /unos.</p>
+    </div>
+
+    <div class="rule">
+      <h3>Hard Passive zóny</h3>
+      <p>Na hard passivu se nesmí provádět nelegální činnosti (nesmí být zneužit — např. mechanik bude campit v dílně, aby ho nikdo neunesl).</p>
+      <ul>
+        <li>EMS</li>
+        <li>Stanice státních složek</li>
+        <li>Fort Zancudo</li>
+        <li>Všechny podniky a dílny</li>
+      </ul>
+    </div>
+
+    <div class="rule">
+      <h3>Air Passive</h3>
+      <p>Je zakázáno létat nad vybranými vládními objekty.</p>
+    </div>
+
+    <div class="rule">
+      <h3>Rozeznání osob</h3>
+      <p>Člověka nemůžete poznat podle hlasu, oblečení nebo chování. Vždycky si to musíte ověřit jménem.</p>
+    </div>
+
+    <div class="rule">
+      <h3>Území gangů</h3>
+      <p>Jsou považována za vysoce riziková místa. Člověk by se správně neměl zdržovat v okolí území.</p>
+    </div>
+
+    <!-- 07 INVENTÁŘ -->
+    <h2 id="inventar" data-prefix="07">Inventář a looting</h2>
+
+    <div class="rule">
+      <h3>Pravidlo inventáře</h3>
+      <p>Co nemáš v inventáři, nemůžeš RPit. Všechny itemy, co dáte na zem, musí být dané v taštičce (např. itemy z emotů, co spadnou na zem, se nepočítají jako používatelný item a nemůžete ho RPit, že ho máte u sebe nebo, že jste ho položil na zem, jelikož nejde sebrat).</p>
+    </div>
+
+    <div class="rule">
+      <h3>Ass Pulling</h3>
+      <p>Vytahování věcí „z ničeho" je zakázáno.</p>
+    </div>
+
+    <div class="rule">
+      <h3>Random Looting</h3>
+      <p>Okrádání bez předešlé RP interakce je zakázáno.</p>
+    </div>
+
+    <div class="rule">
+      <h3>Looting státních složek</h3>
+      <p>Braní povinné výbavy a výbavy, kterou má PD/SD, je zakázáno. Jedná se i o attachmenty, pouta bez PD/SD označení a flashbang bez PD/SD označení. Zákaz lootingu výbavy EMS.</p>
+    </div>
+
+    <!-- 08 PK / CK -->
+    <h2 id="pk-ck" data-prefix="08">PK a CK</h2>
+
+    <div class="rule">
+      <h3>PK <span class="tag">Player Kill</span></h3>
+      <p>Smrt postavy.</p>
+      <ul>
+        <li>V death screenu je zakázáno komunikovat</li>
+        <li>Postava si nepamatuje okolnosti smrti (pokud pravidla serveru nestanoví jinak)</li>
+        <li>Návrat do situace není povolen</li>
+      </ul>
+    </div>
+
+    <div class="rule">
+      <h3>CK <span class="tag">Character Kill</span></h3>
+      <p>Trvalé ukončení postavy.</p>
+      <p><strong>Typy CK:</strong></p>
+      <ul>
+        <li>Frakční CK</li>
+        <li>Situační CK</li>
+        <li>Jail CK</li>
+        <li>Self CK</li>
+      </ul>
+      <div class="warn-box">
+        <h4>⚠ Důležité</h4>
+        <p>CK podléhá schválení vedení!</p>
+      </div>
+    </div>
+
+    <!-- 09 FRAKCE A STÁTNÍ SLOŽKY -->
+    <h2 id="frakce-pravidla" data-prefix="09">Frakce a státní složky</h2>
+
+    <div class="rule">
+      <h3>Základní pravidla</h3>
+      <ul>
+        <li>Zákaz nelegálních aktivit</li>
+        <li>Připojení do nelegální frakce se automaticky schvaluje CK</li>
+        <li>Na každou pozici, práci nebo frakci musí být napsán ticket a musí být schválen vedením</li>
+        <li>Korupce pouze se schválením</li>
+      </ul>
+    </div>
+
+    <div class="rule">
+      <h3>Korupce</h3>
+      <p>Zneužívání pravomocí. Bez schválení je zakázána. Nesmí sloužit k obohacení. Musí být schváleno přes ticket.</p>
+    </div>
+
+    <div class="rule">
+      <h3>Maximální počet členů</h3>
+      <ul>
+        <li><strong>Nelegální frakce:</strong> 60</li>
+        <li><strong>Gang:</strong> 30</li>
+        <li><strong>Neutrální frakce:</strong> bez limitu</li>
+      </ul>
+    </div>
+
+    <!-- 10 GANGY -->
+    <h2 id="gangy" data-prefix="10">Gangy</h2>
+
+    <div class="rule">
+      <h3>Pravidla pro gangy</h3>
+      <p>Pravidla se vztahují na hood.</p>
+      <ul>
+        <li>Gang není mafie ani kartel</li>
+        <li>Povinnost identity a struktury</li>
+        <li>Gang wars pouze se souhlasem obou stran a vedením serveru přes ticket</li>
+        <li>Zákaz lootingu mezi gangy</li>
+        <li>Žádné fasování na nějaké místo (do uličky ANO)</li>
+        <li>Zákaz kropení dlouhou mezi sebou. Při drive-by bát se o život, schovat se nebo utíkat, a až pak střílet</li>
+        <li>Musíte mít důvod na kropení</li>
+        <li>Chicken running — když se střílí, můžeš utíkat jen rovně</li>
+        <li>Nesmí se střílet ze střech</li>
+      </ul>
+    </div>
+
+    <div class="rule">
+      <h3>N-Word</h3>
+      <p>N-Word je přísně zakázán a nesmí se používat. Ani gang nesmí použít N-Word.</p>
+    </div>
+
+    <!-- 11 VYKRÁDÁNÍ -->
+    <h2 id="vykradani" data-prefix="11">Pravidla vykrádání</h2>
+
+    <div class="rule">
+      <h3>Obecná pravidla</h3>
+      <ul>
+        <li>Povinnost čekat stanovenou dobu na příjezd státních složek (<strong>5 minut</strong>)</li>
+        <li>Povolená střelba na akci je povolená až po <strong>2 minutách vyjednávání</strong></li>
+        <li>Zákaz vykrádání před restartem serveru</li>
+        <li>NPC není rukojmí</li>
+        <li>Zákaz zneužívání interiérů na teleport</li>
+        <li>Maximální počet za rukojmího je <strong>30 000 dolarů</strong></li>
+        <li>Rukojmí nesmí být domluvený</li>
+      </ul>
+    </div>
+
+    <!-- 12 ÚNOSY -->
+    <h2 id="unosy" data-prefix="12">Držení osob a únosy</h2>
+
+    <div class="rule">
+      <h3>Pravidla únosů</h3>
+      <ul>
+        <li>Maximální doba únosu je omezena pravidly serveru (<strong>2 hodiny IRL času</strong>)</li>
+        <li>Povinnost RPit péči o unesenou osobu</li>
+        <li>Zákaz vynucování převodů majetku</li>
+        <li>Zákaz únosů do teleport interiérů</li>
+        <li>Je zakázáno unášet jen z důvodu lootingu inventáře</li>
+        <li>Je zakázáno unášet z banky — jediná výjimka je použití osoby jako rukojmího na místě při vykrádačce</li>
+      </ul>
+    </div>
+
+    <!-- 13 OSTATNÍ -->
+    <h2 id="ostatni" data-prefix="13">Peace Time &amp; ostatní</h2>
+
+    <div class="rule">
+      <h3>Peace Time</h3>
+      <p>Během Peace Time jsou nelegální aktivity zakázány. Vyhlašuje admin tým.</p>
+    </div>
+
+    <div class="rule">
+      <h3>Chování při tagu</h3>
+      <ul>
+        <li>Nadávání při tagu či jakákoliv toxicita je trestána</li>
+        <li>Kropení při tagu či jakékoliv neadekvátní chování je trestáno</li>
+      </ul>
+    </div>
+
+    <div class="rule">
+      <h3>Nickname</h3>
+      <p>Nesmí být upraven na jiný styl písma. Nick nesmí být hanlivě zabarvený a nějakým způsobem urážlivý.</p>
+    </div>
+
+    <div class="rule">
+      <h3>Troll</h3>
+      <p>Neadekvátní chování (nadávání, dělání blbostí, úmyslné kazení RP).</p>
+    </div>
+
+    <!-- ZÁVĚR -->
+    <h2 id="zaver" data-prefix="14">Závěr</h2>
+
+    <div class="intro-box" style="border-left: 3px solid var(--purple-bright);">
+      <p><strong>Respektuj RP ostatních hráčů a férové hraní.</strong></p>
+      <p>Nerespektování pravidel může vést k postihu trestu. Tady nejsme pro to, aby jsme udělovali bany pro zábavu — jsme tu pro to, aby se všem dobře hrálo. Pokud máš otázku, napiš ticket na Discordu.</p>
+    </div>
+
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-brand">NEXCYZ // RP</div>
+    <ul class="footer-links">
+      <li><a href="index.html">Úvod</a></li>
+      <li><a href="novinky.html">Novinky</a></li>
+      <li><a href="pravidla.html">Pravidla</a></li>
+      <li><a href="frakce.html">Frakce</a></li>
+    </ul>
+  </div>
+  <div class="copyright">
+    © 2026 NEXCYZ RP · SEMI-WHITELIST FIVEM SERVER · NOT AFFILIATED WITH ROCKSTAR GAMES
+  </div>
+</footer>
+
+<script>
+  // Mobile menu close
+  document.querySelectorAll('.nav-links > a, .nav-links li a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('active');
+    });
+  });
+
+  // TOC active highlighting on scroll
+  const tocLinks = document.querySelectorAll('.toc ul a');
+  const sections = document.querySelectorAll('.rules-content h2');
+
+  function onScroll() {
+    let current = '';
+    const scrollPos = window.scrollY + 150;
+
+    sections.forEach(section => {
+      if (section.offsetTop <= scrollPos) {
+        current = section.id;
+      }
+    });
+
+    tocLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + current) {
+        link.classList.add('active');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', onScroll);
+  onScroll();
+</script>
+
+</body>
+</html>
